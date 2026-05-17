@@ -1,0 +1,251 @@
+# config/models.yaml — All confirmed working models
+# Tested May 2026 on Omer's device
+
+providers:
+
+  groq:
+    env_key: GROQ_API_KEY
+    free: true
+    models:
+      llama-3.1-8b-instant:
+        context: 128000
+        latency_ms: 127
+        cost_per_1k_input: 0.00005
+        cost_per_1k_output: 0.00008
+        strengths: [speed, general, chat]
+        best_for: [simple_qa, fast_response, summarization]
+
+      llama-3.3-70b-versatile:
+        context: 128000
+        latency_ms: 267
+        cost_per_1k_input: 0.00059
+        cost_per_1k_output: 0.00079
+        strengths: [quality, reasoning, instruction]
+        best_for: [complex_qa, analysis, writing, coding]
+
+      meta-llama/llama-4-scout-17b-16e-instruct:
+        context: 128000
+        latency_ms: 143
+        cost_per_1k_input: 0.00011
+        cost_per_1k_output: 0.00034
+        strengths: [balanced, efficient, multimodal]
+        best_for: [general, balanced_tasks]
+
+      qwen/qwen3-32b:
+        context: 32000
+        latency_ms: 137
+        cost_per_1k_input: 0.00029
+        cost_per_1k_output: 0.00039
+        strengths: [reasoning, math, coding, multilingual]
+        best_for: [reasoning, math, code]
+        strip_think_tags: true
+
+      openai/gpt-oss-120b:
+        context: 128000
+        latency_ms: 161
+        cost_per_1k_input: 0.0009
+        cost_per_1k_output: 0.0018
+        strengths: [quality, instruction, general]
+        best_for: [quality_tasks, complex_reasoning]
+
+      openai/gpt-oss-20b:
+        context: 128000
+        latency_ms: 129
+        cost_per_1k_input: 0.00018
+        cost_per_1k_output: 0.00036
+        strengths: [speed, balanced, general]
+        best_for: [general, balanced_speed_quality]
+
+      groq/compound:
+        context: 128000
+        latency_ms: 261
+        cost_per_1k_input: 0.0
+        cost_per_1k_output: 0.0
+        strengths: [agentic, tool_use]
+        best_for: [agentic_tasks, tool_calling]
+
+      allam-2-7b:
+        context: 4096
+        latency_ms: 99
+        cost_per_1k_input: 0.0
+        cost_per_1k_output: 0.0
+        strengths: [arabic, multilingual, ultra_fast]
+        best_for: [arabic_tasks, multilingual]
+
+  google:
+    env_key: GOOGLE_API_KEY
+    free: true
+    model_prefix: "models/"
+    models:
+      models/gemini-2.5-flash:
+        context: 1000000
+        latency_ms: 800
+        cost_per_1k_input: 0.0
+        cost_per_1k_output: 0.0
+        strengths: [long_context, speed, quality, vision]
+        best_for: [long_documents, large_context, vision]
+
+      models/gemini-2.0-flash:
+        context: 1000000
+        latency_ms: 600
+        cost_per_1k_input: 0.0
+        cost_per_1k_output: 0.0
+        strengths: [speed, multimodal, general]
+        best_for: [fast_quality, general, images]
+
+      models/gemini-3-flash-preview:
+        context: 1000000
+        latency_ms: 900
+        cost_per_1k_input: 0.0
+        cost_per_1k_output: 0.0
+        strengths: [latest, quality, reasoning]
+        best_for: [best_quality_free, reasoning]
+
+      models/gemini-2.5-flash-lite:
+        context: 1000000
+        latency_ms: 400
+        cost_per_1k_input: 0.0
+        cost_per_1k_output: 0.0
+        strengths: [ultra_fast, lightweight]
+        best_for: [high_volume, simple_tasks]
+
+  openrouter:
+    env_key: OPENROUTER_API_KEY
+    free: true
+    base_url: "https://openrouter.ai/api/v1"
+    models:
+      deepseek/deepseek-v4-flash:free:
+        context: 64000
+        latency_ms: 2059
+        cost_per_1k_input: 0.0
+        cost_per_1k_output: 0.0
+        strengths: [reasoning, coding, math, analysis]
+        best_for: [deep_reasoning, coding, math]
+
+      google/gemma-4-31b-it:free:
+        context: 8192
+        latency_ms: 1165
+        cost_per_1k_input: 0.0
+        cost_per_1k_output: 0.0
+        strengths: [quality, instruction, general]
+        best_for: [quality_free, general_tasks]
+
+      nvidia/nemotron-3-super-120b-a12b:free:
+        context: 128000
+        latency_ms: 535
+        cost_per_1k_input: 0.0
+        cost_per_1k_output: 0.0
+        strengths: [large, quality, general]
+        best_for: [quality_free_large, reasoning]
+
+      nvidia/nemotron-3-nano-30b-a3b:free:
+        context: 128000
+        latency_ms: 469
+        cost_per_1k_input: 0.0
+        cost_per_1k_output: 0.0
+        strengths: [fast, efficient, general]
+        best_for: [fast_free, general]
+
+      nousresearch/hermes-3-llama-3.1-405b:free:
+        context: 128000
+        latency_ms: 3000
+        cost_per_1k_input: 0.0
+        cost_per_1k_output: 0.0
+        strengths: [quality, reasoning, large]
+        best_for: [best_quality_free, complex_tasks]
+
+      meta-llama/llama-3.3-70b-instruct:free:
+        context: 128000
+        latency_ms: 1500
+        cost_per_1k_input: 0.0
+        cost_per_1k_output: 0.0
+        strengths: [quality, instruction, general]
+        best_for: [quality_free, general]
+
+  ollama:
+    base_url: "http://localhost:11434"
+    free: true
+    private: true
+    models:
+      llama3.2:1b:
+        context: 128000
+        latency_ms: 300
+        vram_gb: 0.8
+        cost_per_1k_input: 0.0
+        cost_per_1k_output: 0.0
+        strengths: [private, offline, fast, general]
+        best_for: [private_data, offline, sensitive]
+
+      qwen3.5:latest:
+        context: 32000
+        latency_ms: 3000
+        vram_gb: 6.6
+        cost_per_1k_input: 0.0
+        cost_per_1k_output: 0.0
+        strengths: [quality, reasoning, offline, private]
+        best_for: [quality_local, reasoning_offline]
+        warning: "needs 15GB RAM — skip if low memory"
+
+# ── ROUTING RULES ─────────────────────────────────────────────────────
+routing:
+  simple_qa:
+    - groq/llama-3.1-8b-instant
+    - groq/allam-2-7b
+    - ollama/llama3.2:1b
+
+  fast_response:
+    - groq/llama-3.1-8b-instant
+    - groq/meta-llama/llama-4-scout-17b-16e-instruct
+    - groq/openai/gpt-oss-20b
+
+  complex_reasoning:
+    - groq/qwen/qwen3-32b
+    - openrouter/deepseek/deepseek-v4-flash:free
+    - google/models/gemini-3-flash-preview
+    - groq/llama-3.3-70b-versatile
+
+  coding:
+    - groq/qwen/qwen3-32b
+    - openrouter/deepseek/deepseek-v4-flash:free
+    - groq/llama-3.3-70b-versatile
+
+  long_document:
+    - google/models/gemini-2.5-flash
+    - google/models/gemini-2.0-flash
+    - groq/llama-3.3-70b-versatile
+
+  summarization:
+    - google/models/gemini-2.5-flash
+    - groq/llama-3.3-70b-versatile
+    - openrouter/nousresearch/hermes-3-llama-3.1-405b:free
+
+  private_sensitive:
+    - ollama/llama3.2:1b
+    - ollama/qwen3.5:latest
+
+  math:
+    - groq/qwen/qwen3-32b
+    - openrouter/deepseek/deepseek-v4-flash:free
+
+  creative_writing:
+    - groq/llama-3.3-70b-versatile
+    - openrouter/nousresearch/hermes-3-llama-3.1-405b:free
+    - google/models/gemini-3-flash-preview
+
+  arabic:
+    - groq/allam-2-7b
+    - groq/qwen/qwen3-32b
+
+  vision:
+    - google/models/gemini-2.0-flash
+    - google/models/gemini-2.5-flash
+
+  best_quality:
+    - google/models/gemini-3-flash-preview
+    - openrouter/nousresearch/hermes-3-llama-3.1-405b:free
+    - groq/openai/gpt-oss-120b
+
+  cheapest:
+    - ollama/llama3.2:1b
+    - groq/allam-2-7b
+    - openrouter/deepseek/deepseek-v4-flash:free
