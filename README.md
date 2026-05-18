@@ -60,11 +60,6 @@ AI Orchestrator routes every message to the **optimal AI model** across 4 provid
 
 ![Benchmark Results](docs/screenshots/benchmark-results.png)
 
-### Reasoning Chain Toggle
-*Qwen3's `<think>` chain collapsed by default — click to expand 600+ words of reasoning*
-
-![Think Toggle](docs/screenshots/think-toggle.png)
-
 ### CLI Interface
 *`/models`, `/speed`, `/private`, `/recommend` and more*
 
